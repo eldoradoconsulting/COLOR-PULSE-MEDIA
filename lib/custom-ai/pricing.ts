@@ -1,5 +1,13 @@
 import type { CustomAITotals, LocalizedFeature } from './types';
 
+// TVA France standard. Modifier ici si le taux applicable diffère.
+export const VAT_RATE = 0.2;
+
+// Convertit un montant HT en TTC
+export function withVat(amountHT: number): number {
+  return amountHT * (1 + VAT_RATE);
+}
+
 // Compute development cost and monthly charges for the current selection.
 // monthly = sum(fixed monthly costs) + sum(per-request costs) * estimated volume
 export function computeTotals(

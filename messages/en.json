@@ -241,7 +241,7 @@
     "back": "Back to site",
     "pill": "// Project configurator",
     "title": "Build your AI assistant",
-    "subtitle": "Select the features you want — development cost and monthly charges are calculated live.",
+    "subtitle": "Select the features you want — development cost and monthly fees are calculated live.",
     "searchPlaceholder": "Search for a feature, a module...",
     "filters": {
       "category": "Category",
@@ -274,13 +274,13 @@
       "free": "No fees"
     },
     "monthly": {
-      "socle": "base {amount} €/month",
-      "perRequest": "+{amount} €/request",
+      "socle": "base {amount} € HT/month",
+      "perRequest": "+{amount} € HT/request",
       "free": "no fees"
     },
     "costDetail": {
       "title": "API / services cost breakdown (calculation assumptions, rates verified May 2026)",
-      "intro": "Monthly charges combine a fixed base (hosting, database, storage, WhatsApp BSP subscription) and a variable cost per request depending on the enabled features and the volume.",
+      "intro": "Monthly fees combine a fixed base (hosting, database, storage, WhatsApp BSP subscription) and a variable cost per request depending on the enabled features and the volume. All amounts are shown excluding VAT (€ HT).",
       "rows": [
         { "label": "WhatsApp Business — utility message (France)", "value": "≈ €0.03/msg" },
         { "label": "WhatsApp Business — service conversation (customer-initiated)", "value": "free" },
@@ -297,7 +297,7 @@
       "selection": "Selection",
       "modules": "modules",
       "development": "Development",
-      "monthly": "Monthly charges"
+      "monthly": "Monthly fees"
     },
     "validate": "Validate my selection →",
     "recapText": {
@@ -308,7 +308,7 @@
       "volume": "Volume",
       "modules": "MODULES",
       "dev": "DEVELOPMENT",
-      "monthly": "MONTHLY CHARGES"
+      "monthly": "MONTHLY FEES"
     },
     "modal": {
       "title": "Your project summary",
@@ -324,6 +324,8 @@
       "selectedModules": "Selected modules",
       "estimatedVolume": "Estimated volume",
       "devOneShot": "Development (one-off)",
+      "devTtc": "Development incl. VAT ({rate}%)",
+      "monthlyTtc": "Monthly fees incl. VAT ({rate}%)",
       "formError": "Please provide your name, a valid email and a phone number.",
       "sendError": "Network error — please try again.",
       "copy": "Copy",

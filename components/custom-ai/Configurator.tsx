@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useCallback, type CSSProperties } from 'r
 import { useTranslations } from 'next-intl';
 import type { Feature, LocalizedFeature, Locale, CustomAISubmitPayload } from '@/lib/custom-ai/types';
 import { localizeFeature, generateProjectReference } from '@/lib/custom-ai/types';
-import { computeTotals, formatEuro } from '@/lib/custom-ai/pricing';
+import { computeTotals, formatEuro, withVat, VAT_RATE } from '@/lib/custom-ai/pricing';
 import styles from './Configurator.module.css';
 
 interface ConfiguratorProps {
@@ -12,8 +12,8 @@ interface ConfiguratorProps {
 }
 
 const VOLUME_MIN = 20;
-const VOLUME_MAX = 400;
-const VOLUME_DEFAULT = 100;
+const VOLUME_MAX = 3000;
+const VOLUME_DEFAULT = 1500;
 
 type CostType = '' | 'free' | 'charge';
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -198,7 +198,7 @@ export default function Configurator({ locale }: ConfiguratorProps) {
   const isFormValid = clientName.trim().length > 0 && isEmailValid && clientPhone.trim().length > 0;
 
   function buildTextRecap(payload: CustomAISubmitPayload): string {
-    const lines = payload.features.map((feature) => `- ${feature.name} (${eur(feature.dev)} €)`).join('\n');
+    const lines = payload.features.map((feature) => `- ${feature.name} (${eur(feature.dev)} € HT)`).join('\n');
     return `${t('recapText.project')} ${payload.reference}
 ${t('recapText.client')}: ${payload.client.name}${payload.client.company ? ` — ${payload.client.company}` : ''}
 ${t('recapText.contact')}: ${payload.client.email} / ${payload.client.phone}
@@ -207,8 +207,8 @@ ${t('recapText.volume')}: ${payload.volume} ${t('volume.unit')}
 ${t('recapText.modules')}:
 ${lines}
 
-${t('recapText.dev')}: ${eur(payload.totalDev)} € HT
-${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month')}`;
+${t('recapText.dev')}: ${eur(payload.totalDev)} € HT — ${eur(withVat(payload.totalDev))} € TTC
+${t('recapText.monthly')}: ${eur(payload.totalMonthly)} € HT/${t('recapText.month')} — ${eur(withVat(payload.totalMonthly))} € TTC/${t('recapText.month')}`;
   }
 
   function handleCopy() {
@@ -347,10 +347,9 @@ ${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month
           />
           <div className={styles.vscale}>
             <span>20</span>
-            <span>100</span>
-            <span>200</span>
-            <span>300</span>
-            <span>400</span>
+            <span>1000</span>
+            <span>2000</span>
+            <span>3000</span>
           </div>
         </div>
 
@@ -428,7 +427,7 @@ ${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month
                       <div className={styles.rDesc}>{feature.description}</div>
                     </div>
                     <div className={styles.rPrice}>
-                      <div className={styles.rDev}>{eur(feature.dev)} €</div>
+                      <div className={styles.rDev}>{eur(feature.dev)} € HT</div>
                       <div className={`${styles.rMonth} ${free ? '' : styles.charge}`}>{monthLabel(feature)}</div>
                     </div>
                   </div>
@@ -479,7 +478,7 @@ ${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month
           <div className={styles.sBlock}>
             <span className={styles.lab}>{t('summary.monthly')}</span>
             <span className={`${styles.num} ${styles.green}`}>
-              {eur(totals.monthly)} €<small> /{t('recapText.month')}</small>
+              {eur(totals.monthly)} €<small> HT /{t('recapText.month')}</small>
             </span>
           </div>
           <div className={styles.sSpacer} />
@@ -563,7 +562,7 @@ ${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month
                 <div className={styles.mfeatures}>
                   {selectedFeatures.map((feature) => (
                     <div key={feature.id}>
-                      • {feature.name} <span style={{ color: 'var(--text-faint)' }}>({eur(feature.dev)} €)</span>
+                      • {feature.name} <span style={{ color: 'var(--text-faint)' }}>({eur(feature.dev)} € HT)</span>
                     </div>
                   ))}
                 </div>
@@ -571,10 +570,20 @@ ${t('recapText.monthly')}: ${eur(payload.totalMonthly)} €/${t('recapText.month
                   <span>{t('modal.devOneShot')}</span>
                   <span className={`${styles.v} ${styles.blue}`}>{eur(totals.dev)} € HT</span>
                 </div>
+                <div className={styles.recapLine}>
+                  <span>{t('modal.devTtc', { rate: VAT_RATE * 100 })}</span>
+                  <span className={styles.v}>{eur(withVat(totals.dev))} € TTC</span>
+                </div>
                 <div className={`${styles.recapLine} ${styles.tot}`}>
                   <span>{t('summary.monthly')}</span>
                   <span className={`${styles.v} ${styles.green}`}>
-                    {eur(totals.monthly)} €/{t('recapText.month')}
+                    {eur(totals.monthly)} € HT/{t('recapText.month')}
+                  </span>
+                </div>
+                <div className={styles.recapLine}>
+                  <span>{t('modal.monthlyTtc', { rate: VAT_RATE * 100 })}</span>
+                  <span className={styles.v}>
+                    {eur(withVat(totals.monthly))} € TTC/{t('recapText.month')}
                   </span>
                 </div>
               </div>

@@ -241,7 +241,7 @@
     "back": "Retour au site",
     "pill": "// Configurateur de projet",
     "title": "Composez votre assistant IA",
-    "subtitle": "Sélectionnez les fonctionnalités souhaitées — le coût de développement et les charges mensuelles se calculent en direct.",
+    "subtitle": "Sélectionnez les fonctionnalités souhaitées — le coût de développement et les frais mensuels se calculent en direct.",
     "searchPlaceholder": "Rechercher une fonctionnalité, un module...",
     "filters": {
       "category": "Catégorie",
@@ -274,13 +274,13 @@
       "free": "Sans frais"
     },
     "monthly": {
-      "socle": "socle {amount} €/mois",
-      "perRequest": "+{amount} €/demande",
+      "socle": "socle {amount} € HT/mois",
+      "perRequest": "+{amount} € HT/demande",
       "free": "sans frais"
     },
     "costDetail": {
       "title": "Détail des coûts API / services (hypothèses de calcul, tarifs vérifiés mai 2026)",
-      "intro": "Les charges mensuelles combinent un socle fixe (hébergement, base de données, stockage, abonnement BSP WhatsApp) et un coût variable par demande selon les fonctionnalités activées et le volume.",
+      "intro": "Les frais mensuels combinent un socle fixe (hébergement, base de données, stockage, abonnement BSP WhatsApp) et un coût variable par demande selon les fonctionnalités activées et le volume. Tous les montants sont indiqués en € HT.",
       "rows": [
         { "label": "WhatsApp Business — message utility (France)", "value": "≈ 0,03 €/msg" },
         { "label": "WhatsApp Business — conversation service (client initie)", "value": "gratuit" },
@@ -297,7 +297,7 @@
       "selection": "Sélection",
       "modules": "modules",
       "development": "Développement",
-      "monthly": "Charges mensuelles"
+      "monthly": "Frais mensuels"
     },
     "validate": "Valider ma sélection →",
     "recapText": {
@@ -308,7 +308,7 @@
       "volume": "Volume",
       "modules": "MODULES",
       "dev": "DÉVELOPPEMENT",
-      "monthly": "CHARGES MENSUELLES"
+      "monthly": "FRAIS MENSUELS"
     },
     "modal": {
       "title": "Récapitulatif de votre projet",
@@ -324,6 +324,8 @@
       "selectedModules": "Modules sélectionnés",
       "estimatedVolume": "Volume estimé",
       "devOneShot": "Développement (one-shot)",
+      "devTtc": "Développement TTC (TVA {rate} %)",
+      "monthlyTtc": "Frais mensuels TTC (TVA {rate} %)",
       "formError": "Merci de renseigner votre nom, un email valide et un téléphone.",
       "sendError": "Erreur réseau — réessayez.",
       "copy": "Copier",

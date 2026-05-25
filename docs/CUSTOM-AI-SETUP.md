@@ -70,8 +70,8 @@ Cette table reçoit les sélections validées. Crée-la **vide** avec ces colonn
 | `Telephone` | Phone number (ou texte) | Téléphone du client |
 | `Volume_Mensuel` | Number | Volume estimé (demandes/mois) |
 | `Total_Developpement` | Number | Total développement € HT |
-| `Total_Mensuel` | Number | Charges mensuelles € |
-| `Cout_Fixe` | Number | Part fixe des charges mensuelles € |
+| `Total_Mensuel` | Number | Frais mensuels € HT |
+| `Cout_Fixe` | Number | Part fixe des frais mensuels € HT |
 | `Cout_Par_Demande` | Decimal | Coût cumulé par demande € |
 | `Nb_Modules` | Number | Nombre de modules sélectionnés |
 | `Modules` | Long text | Liste lisible des modules (un par ligne) |

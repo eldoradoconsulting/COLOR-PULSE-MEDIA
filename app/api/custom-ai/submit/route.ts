@@ -47,7 +47,7 @@ async function sendTelegramNotification(submission: CustomAISubmitInput): Promis
 ${modulesList}
 
 💵 *Développement: ${formatEuro(submission.totalDev)} € HT*
-🔁 *Charges mensuelles: ${formatEuro(submission.totalMonthly)} €/mois*
+🔁 *Frais mensuels: ${formatEuro(submission.totalMonthly)} € HT/mois*
 
 ⏳ Statut: Nouveau — à recontacter`;
 
