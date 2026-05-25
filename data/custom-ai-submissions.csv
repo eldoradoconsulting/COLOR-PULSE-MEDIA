@@ -1,0 +1,4 @@
+﻿Reference,Nom,Entreprise,Email,Telephone,Volume_Mensuel,Total_Developpement,Total_Mensuel,Cout_Fixe,Cout_Par_Demande,Nb_Modules,Modules,Modules_IDs,Langue,Statut,Date
+CPM-20260525-EX01,Jean Dupont,Plomberie Dupont EURL,contact@exemple.fr,06 12 34 56 78,100,5350,158,115,0.43,12,"Socle technique & hébergement (1 200 €)
+Formulaire web dynamique (500 €)
+Analyse photo par IA (500 €)","socle,form,vision",fr,nouveau,2026-05-25T09:50:09.517Z

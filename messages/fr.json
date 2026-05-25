@@ -236,5 +236,106 @@
       "title": "Commande envoyée !",
       "message": "Merci pour votre commande. Nous vérifions votre paiement et vous contactons sous 24h."
     }
+  },
+  "customAI": {
+    "back": "Retour au site",
+    "pill": "// Configurateur de projet",
+    "title": "Composez votre assistant IA",
+    "subtitle": "Sélectionnez les fonctionnalités souhaitées — le coût de développement et les charges mensuelles se calculent en direct.",
+    "searchPlaceholder": "Rechercher une fonctionnalité, un module...",
+    "filters": {
+      "category": "Catégorie",
+      "phase": "Phase",
+      "costType": "Type de coût",
+      "allCategories": "Toutes les catégories",
+      "allPhases": "Toutes les phases",
+      "allTypes": "Tous les types",
+      "noMonthly": "Sans frais mensuels",
+      "withApi": "Avec coût API / mois"
+    },
+    "volume": {
+      "label": "Volume d'activité estimé",
+      "hint": "Nombre de demandes clients traitées par mois",
+      "unit": "demandes/mois"
+    },
+    "featuresCount": "fonctionnalités",
+    "presets": {
+      "phase1": "Pack Phase 1",
+      "phase12": "Pack Phase 1+2",
+      "all": "Tout sélectionner",
+      "reset": "Réinitialiser"
+    },
+    "loading": "Chargement des fonctionnalités...",
+    "loadError": "Impossible de charger les fonctionnalités. Réessayez plus tard.",
+    "noResults": "Aucune fonctionnalité ne correspond.",
+    "badges": {
+      "required": "Requis",
+      "ai": "IA",
+      "free": "Sans frais"
+    },
+    "monthly": {
+      "socle": "socle {amount} €/mois",
+      "perRequest": "+{amount} €/demande",
+      "free": "sans frais"
+    },
+    "costDetail": {
+      "title": "Détail des coûts API / services (hypothèses de calcul, tarifs vérifiés mai 2026)",
+      "intro": "Les charges mensuelles combinent un socle fixe (hébergement, base de données, stockage, abonnement BSP WhatsApp) et un coût variable par demande selon les fonctionnalités activées et le volume.",
+      "rows": [
+        { "label": "WhatsApp Business — message utility (France)", "value": "≈ 0,03 €/msg" },
+        { "label": "WhatsApp Business — conversation service (client initie)", "value": "gratuit" },
+        { "label": "SMS France (Brevo / SMSFactor / Twilio)", "value": "≈ 0,045 €/SMS" },
+        { "label": "Analyse photo IA (vision, qualité diagnostic)", "value": "≈ 0,025 €/photo" },
+        { "label": "IA texte (GPT-4o-mini)", "value": "≈ 0,03–0,05 €/demande" },
+        { "label": "Transcription vocale (Whisper / GPT-4o-mini)", "value": "≈ 0,003–0,006 €/min" },
+        { "label": "Socle fixe (hébergement + infra + base BSP WhatsApp)", "value": "≈ 110 €/mois" }
+      ],
+      "source": "Sources : rate card Meta WhatsApp 2026, OpenAI API pricing mai 2026, comparatifs SMS pro France 2026. Estimation indicative, à confirmer après étude de cadrage."
+    },
+    "footer": "Configurateur Color Pulse Media — estimation indicative, à confirmer après étude de cadrage.",
+    "summary": {
+      "selection": "Sélection",
+      "modules": "modules",
+      "development": "Développement",
+      "monthly": "Charges mensuelles"
+    },
+    "validate": "Valider ma sélection →",
+    "recapText": {
+      "month": "mois",
+      "project": "PROJET",
+      "client": "Client",
+      "contact": "Contact",
+      "volume": "Volume",
+      "modules": "MODULES",
+      "dev": "DÉVELOPPEMENT",
+      "monthly": "CHARGES MENSUELLES"
+    },
+    "modal": {
+      "title": "Récapitulatif de votre projet",
+      "success": "Sélection envoyée ! Nous vous recontactons rapidement.",
+      "name": "Nom & prénom",
+      "namePlaceholder": "Jean Dupont",
+      "company": "Entreprise",
+      "companyPlaceholder": "ACME SARL",
+      "email": "Email",
+      "emailPlaceholder": "contact@...",
+      "phone": "Téléphone",
+      "phonePlaceholder": "06 ...",
+      "selectedModules": "Modules sélectionnés",
+      "estimatedVolume": "Volume estimé",
+      "devOneShot": "Développement (one-shot)",
+      "formError": "Merci de renseigner votre nom, un email valide et un téléphone.",
+      "sendError": "Erreur réseau — réessayez.",
+      "copy": "Copier",
+      "download": "Télécharger",
+      "send": "Envoyer à l'équipe",
+      "sending": "Envoi en cours..."
+    },
+    "toast": {
+      "copied": "Récapitulatif copié !",
+      "copyError": "Copie impossible — réessayez",
+      "downloaded": "Fichier téléchargé",
+      "sent": "Envoyé à l'équipe ✓"
+    }
   }
 }

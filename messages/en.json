@@ -236,5 +236,106 @@
       "title": "Order submitted!",
       "message": "Thank you for your order. We will verify your payment and contact you within 24 hours."
     }
+  },
+  "customAI": {
+    "back": "Back to site",
+    "pill": "// Project configurator",
+    "title": "Build your AI assistant",
+    "subtitle": "Select the features you want — development cost and monthly charges are calculated live.",
+    "searchPlaceholder": "Search for a feature, a module...",
+    "filters": {
+      "category": "Category",
+      "phase": "Phase",
+      "costType": "Cost type",
+      "allCategories": "All categories",
+      "allPhases": "All phases",
+      "allTypes": "All types",
+      "noMonthly": "No monthly fees",
+      "withApi": "With API cost / month"
+    },
+    "volume": {
+      "label": "Estimated activity volume",
+      "hint": "Number of customer requests handled per month",
+      "unit": "requests/month"
+    },
+    "featuresCount": "features",
+    "presets": {
+      "phase1": "Phase 1 pack",
+      "phase12": "Phase 1+2 pack",
+      "all": "Select all",
+      "reset": "Reset"
+    },
+    "loading": "Loading features...",
+    "loadError": "Could not load features. Please try again later.",
+    "noResults": "No feature matches your filters.",
+    "badges": {
+      "required": "Required",
+      "ai": "AI",
+      "free": "No fees"
+    },
+    "monthly": {
+      "socle": "base {amount} €/month",
+      "perRequest": "+{amount} €/request",
+      "free": "no fees"
+    },
+    "costDetail": {
+      "title": "API / services cost breakdown (calculation assumptions, rates verified May 2026)",
+      "intro": "Monthly charges combine a fixed base (hosting, database, storage, WhatsApp BSP subscription) and a variable cost per request depending on the enabled features and the volume.",
+      "rows": [
+        { "label": "WhatsApp Business — utility message (France)", "value": "≈ €0.03/msg" },
+        { "label": "WhatsApp Business — service conversation (customer-initiated)", "value": "free" },
+        { "label": "SMS France (Brevo / SMSFactor / Twilio)", "value": "≈ €0.045/SMS" },
+        { "label": "AI photo analysis (vision, diagnostic quality)", "value": "≈ €0.025/photo" },
+        { "label": "Text AI (GPT-4o-mini)", "value": "≈ €0.03–0.05/request" },
+        { "label": "Voice transcription (Whisper / GPT-4o-mini)", "value": "≈ €0.003–0.006/min" },
+        { "label": "Fixed base (hosting + infra + WhatsApp BSP)", "value": "≈ €110/month" }
+      ],
+      "source": "Sources: Meta WhatsApp 2026 rate card, OpenAI API pricing May 2026, France pro SMS comparisons 2026. Indicative estimate, to be confirmed after a scoping study."
+    },
+    "footer": "Color Pulse Media configurator — indicative estimate, to be confirmed after a scoping study.",
+    "summary": {
+      "selection": "Selection",
+      "modules": "modules",
+      "development": "Development",
+      "monthly": "Monthly charges"
+    },
+    "validate": "Validate my selection →",
+    "recapText": {
+      "month": "month",
+      "project": "PROJECT",
+      "client": "Client",
+      "contact": "Contact",
+      "volume": "Volume",
+      "modules": "MODULES",
+      "dev": "DEVELOPMENT",
+      "monthly": "MONTHLY CHARGES"
+    },
+    "modal": {
+      "title": "Your project summary",
+      "success": "Selection sent! We'll get back to you shortly.",
+      "name": "Full name",
+      "namePlaceholder": "John Doe",
+      "company": "Company",
+      "companyPlaceholder": "ACME Ltd.",
+      "email": "Email",
+      "emailPlaceholder": "contact@...",
+      "phone": "Phone",
+      "phonePlaceholder": "+33 ...",
+      "selectedModules": "Selected modules",
+      "estimatedVolume": "Estimated volume",
+      "devOneShot": "Development (one-off)",
+      "formError": "Please provide your name, a valid email and a phone number.",
+      "sendError": "Network error — please try again.",
+      "copy": "Copy",
+      "download": "Download",
+      "send": "Send to the team",
+      "sending": "Sending..."
+    },
+    "toast": {
+      "copied": "Summary copied!",
+      "copyError": "Copy failed — please try again",
+      "downloaded": "File downloaded",
+      "sent": "Sent to the team ✓"
+    }
   }
 }

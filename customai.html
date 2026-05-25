@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Pulse Media — Configurateur Assistant IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090F;
+  --bg-elev:#0C0F16;
+  --bg-row:#0E121A;
+  --bg-row-hover:#11161F;
+  --border:#1A2130;
+  --border-hover:#2B3650;
+  --text:#E7EAF1;
+  --text-dim:#828BA1;
+  --text-faint:#525C72;
+  --blue:#4D8BF5;
+  --blue-bright:#5E98FF;
+  --blue-soft:rgba(77,139,245,.12);
+  --blue-border:rgba(77,139,245,.35);
+  --green:#37D17F;
+  --green-soft:rgba(55,209,127,.10);
+  --yellow:#F5C451;
+  --amber-soft:rgba(245,196,81,.10);
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:140px;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 500px at 50% -200px,rgba(77,139,245,.10),transparent 70%),
+    radial-gradient(600px 400px at 90% 0,rgba(55,209,127,.04),transparent 70%);
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+
+/* Header */
+header{display:flex;align-items:center;justify-content:space-between;padding:26px 0 14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{
+  width:38px;height:38px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 30% 30%,#6fa6ff,#2f6ae0 55%,#16162a);
+  box-shadow:0 0 0 1px rgba(255,255,255,.06),0 4px 18px rgba(77,139,245,.35);
+  position:relative;overflow:hidden;
+}
+.logo-mark::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 75%,rgba(255,255,255,.5),transparent 40%);opacity:.5}
+.logo-txt{font-weight:800;letter-spacing:.16em;font-size:14px}
+.logo-txt span{display:block;font-size:8.5px;font-weight:600;letter-spacing:.42em;color:var(--text-faint);margin-top:2px}
+.back{display:flex;align-items:center;gap:8px;color:var(--text-dim);font-size:13px;font-weight:500;text-decoration:none;transition:.2s}
+.back:hover{color:var(--text)}
+
+/* Hero */
+.hero{text-align:center;padding:42px 0 30px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--blue-soft);border:1px solid var(--blue-border);
+  color:var(--blue-bright);font-size:11.5px;font-weight:600;letter-spacing:.04em;
+  padding:6px 14px;border-radius:99px;margin-bottom:22px;font-family:var(--mono);
+}
+.pill .dot{width:5px;height:5px;border-radius:50%;background:var(--blue-bright);box-shadow:0 0 8px var(--blue-bright)}
+.hero h1{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+.hero p{color:var(--text-dim);margin-top:12px;font-size:15px}
+
+/* Search */
+.search{position:relative;margin-top:14px}
+.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--text-faint)}
+.search input{
+  width:100%;background:var(--bg-elev);border:1px solid var(--border);border-radius:13px;
+  color:var(--text);padding:15px 16px 15px 48px;font-size:14px;font-family:var(--sans);outline:none;transition:.2s;
+}
+.search input::placeholder{color:var(--text-faint)}
+.search input:focus{border-color:var(--blue-border);box-shadow:0 0 0 3px var(--blue-soft)}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px}
+.field{display:flex;flex-direction:column;gap:7px;flex:1;min-width:150px}
+.field label{font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--text-faint);text-transform:uppercase}
+.sel{position:relative}
+.sel select{
+  width:100%;appearance:none;background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);padding:11px 36px 11px 14px;font-size:13.5px;font-family:var(--sans);cursor:pointer;outline:none;transition:.2s;
+}
+.sel select:hover{border-color:var(--border-hover)}
+.sel::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--text-faint);border-bottom:2px solid var(--text-faint);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+
+/* Volume card */
+.volcard{
+  margin-top:20px;background:linear-gradient(180deg,var(--bg-elev),rgba(12,15,22,.4));
+  border:1px solid var(--border);border-radius:15px;padding:20px 22px;
+}
+.volcard .vtop{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.volcard .vlabel{font-size:13px;font-weight:600}
+.volcard .vlabel b{color:var(--text-dim);font-weight:500;display:block;font-size:11.5px;margin-top:2px}
+.volcard .vval{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--blue-bright)}
+.volcard .vval small{font-size:12px;color:var(--text-dim);font-weight:500}
+.slider{-webkit-appearance:none;width:100%;height:6px;border-radius:99px;margin-top:18px;outline:none;
+  background:linear-gradient(90deg,var(--blue) var(--p,30%),#1c2333 var(--p,30%));}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 0 0 4px var(--blue-soft),0 2px 8px rgba(0,0,0,.5);border:3px solid var(--blue)}
+.slider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;cursor:pointer;border:3px solid var(--blue)}
+.vscale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--text-faint);margin-top:8px}
+
+/* Toolbar */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin:26px 0 4px;gap:12px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--text-dim)}
+.count b{color:var(--text);font-family:var(--mono);font-weight:600}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.preset{background:var(--bg-elev);border:1px solid var(--border);color:var(--text-dim);font-size:12px;font-weight:600;
+  padding:7px 12px;border-radius:8px;cursor:pointer;transition:.18s;font-family:var(--sans)}
+.preset:hover{border-color:var(--blue-border);color:var(--text)}
+
+/* Category group */
+.group{margin-top:22px}
+.group-head{display:flex;align-items:center;gap:12px;margin:0 2px 10px}
+.group-head h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dim)}
+.group-head .line{flex:1;height:1px;background:var(--border)}
+.group-head .gcount{font-family:var(--mono);font-size:11px;color:var(--text-faint)}
+
+/* Feature row */
+.row{
+  display:flex;align-items:center;gap:16px;background:var(--bg-row);border:1px solid var(--border);
+  border-radius:13px;padding:15px 18px;margin-bottom:9px;cursor:pointer;transition:.16s;position:relative;
+}
+.row:hover{border-color:var(--border-hover);background:var(--bg-row-hover)}
+.row.on{border-color:var(--blue-border);background:linear-gradient(90deg,var(--blue-soft),var(--bg-row) 60%)}
+.row.req{cursor:default}
+.cbox{width:21px;height:21px;border-radius:6px;border:1.6px solid #2c3550;flex:none;display:flex;align-items:center;justify-content:center;transition:.16s;background:#0a0e16}
+.row.on .cbox{background:var(--blue);border-color:var(--blue)}
+.cbox svg{opacity:0;transform:scale(.6);transition:.16s}
+.row.on .cbox svg{opacity:1;transform:scale(1)}
+.row.req .cbox{background:#1c2742;border-color:#33406a}
+.r-main{flex:1;min-width:0}
+.r-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.r-title .name{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.r-desc{color:var(--text-dim);font-size:12.5px;margin-top:3px;line-height:1.45}
+.badge{font-size:9.5px;font-weight:700;letter-spacing:.05em;padding:3px 8px;border-radius:6px;font-family:var(--mono);text-transform:uppercase;white-space:nowrap}
+.b-req{background:rgba(94,152,255,.14);color:var(--blue-bright);border:1px solid var(--blue-border)}
+.b-ia{background:var(--amber-soft);color:var(--yellow);border:1px solid rgba(245,196,81,.25)}
+.b-free{background:var(--green-soft);color:var(--green);border:1px solid rgba(55,209,127,.25)}
+.b-phase{background:#141a26;color:var(--text-dim);border:1px solid var(--border)}
+.stars{display:inline-flex;gap:1px}
+.stars svg{width:11px;height:11px}
+.r-price{text-align:right;flex:none;min-width:96px}
+.r-dev{font-family:var(--mono);font-weight:700;font-size:16px;color:var(--blue-bright)}
+.r-month{font-family:var(--mono);font-size:11px;color:var(--text-faint);margin-top:3px;white-space:nowrap}
+.r-month.charge{color:var(--text-dim)}
+
+/* Sticky summary */
+.summary{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(8,10,16,.82);backdrop-filter:blur(16px);border-top:1px solid var(--border);
+}
+.summary .inner{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:22px}
+.s-block{display:flex;flex-direction:column;gap:2px}
+.s-block .lab{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);font-weight:600}
+.s-block .num{font-family:var(--mono);font-weight:700;font-size:21px}
+.s-block .num.blue{color:var(--blue-bright)}
+.s-block .num.green{color:var(--green)}
+.s-block .num small{font-size:11px;color:var(--text-dim);font-weight:500}
+.s-sep{width:1px;height:34px;background:var(--border)}
+.s-spacer{flex:1}
+.cta{
+  background:var(--blue);color:#fff;border:none;border-radius:11px;padding:14px 26px;font-size:14.5px;font-weight:700;
+  cursor:pointer;font-family:var(--sans);transition:.18s;box-shadow:0 4px 20px rgba(77,139,245,.4);white-space:nowrap;
+}
+.cta:hover{background:var(--blue-bright);transform:translateY(-1px)}
+.cta:active{transform:translateY(0)}
+
+/* Cost detail */
+.costnote{margin:34px 0 10px;border:1px solid var(--border);border-radius:13px;background:var(--bg-elev);overflow:hidden}
+.costnote summary{cursor:pointer;padding:16px 20px;font-size:13px;font-weight:600;color:var(--text-dim);list-style:none;display:flex;align-items:center;gap:10px}
+.costnote summary::-webkit-details-marker{display:none}
+.costnote summary::before{content:"+";font-family:var(--mono);color:var(--blue-bright);font-size:16px}
+.costnote[open] summary::before{content:"–"}
+.costnote .cbody{padding:0 20px 18px;font-size:12.5px;color:var(--text-dim);line-height:1.7}
+.costnote .cbody table{width:100%;border-collapse:collapse;margin-top:6px;font-family:var(--mono);font-size:12px}
+.costnote .cbody td{padding:6px 0;border-bottom:1px solid var(--border)}
+.costnote .cbody td:last-child{text-align:right;color:var(--text)}
+.costnote .cbody .src{color:var(--text-faint);font-size:11px;margin-top:12px}
+
+footer{text-align:center;color:var(--text-faint);font-size:11.5px;padding:24px 0 10px}
+
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(4,6,11,.78);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:40px 18px;overflow-y:auto}
+.overlay.show{display:flex}
+.modal{background:var(--bg-elev);border:1px solid var(--border-hover);border-radius:18px;max-width:560px;width:100%;padding:30px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.modal .ref{font-family:var(--mono);font-size:12px;color:var(--blue-bright);margin-top:4px}
+.close{position:absolute;top:20px;right:20px;background:none;border:none;color:var(--text-faint);cursor:pointer;font-size:22px;line-height:1}
+.close:hover{color:var(--text)}
+.minput{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.minput label{font-size:11px;font-weight:600;letter-spacing:.05em;color:var(--text-faint);text-transform:uppercase}
+.minput input{background:var(--bg-row);border:1px solid var(--border);border-radius:9px;color:var(--text);padding:11px 13px;font-size:13.5px;font-family:var(--sans);outline:none}
+.minput input:focus{border-color:var(--blue-border)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.recap{margin-top:20px;border-top:1px solid var(--border);padding-top:18px}
+.recap-line{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:var(--text-dim)}
+.recap-line.tot{font-weight:700;color:var(--text);font-size:15px;border-top:1px solid var(--border);margin-top:8px;padding-top:12px}
+.recap-line .v{font-family:var(--mono)}
+.recap-line .v.blue{color:var(--blue-bright)}
+.recap-line .v.green{color:var(--green)}
+.mfeatures{max-height:150px;overflow-y:auto;margin-top:10px;font-size:12px;color:var(--text-dim);font-family:var(--mono);line-height:1.7}
+.mactions{display:flex;gap:10px;margin-top:22px}
+.mbtn{flex:1;padding:13px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:var(--sans);border:1px solid var(--border);background:var(--bg-row);color:var(--text);transition:.18s}
+.mbtn:hover{border-color:var(--border-hover)}
+.mbtn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.mbtn.primary:hover{background:var(--blue-bright)}
+.toast{position:fixed;bottom:160px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#04130a;font-weight:700;font-size:13px;padding:12px 22px;border-radius:10px;z-index:90;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:720px){
+  .hero h1{font-size:28px}
+  .r-desc{display:none}
+  .summary .inner{gap:14px;padding:12px 16px}
+  .s-block .num{font-size:17px}
+  .s-block.hide-m{display:none}
+  .cta{padding:13px 18px;font-size:13px}
+  .mgrid{grid-template-columns:1fr}
+  .r-price{min-width:80px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-mark"></div>
+      <div class="logo-txt">COLOR PULSE<span>MEDIA</span></div>
+    </div>
+    <a href="#" class="back">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Retour au site
+    </a>
+  </header>
+
+  <div class="hero">
+    <div class="pill"><span class="dot"></span>// Configurateur de projet</div>
+    <h1>Composez votre assistant IA</h1>
+    <p>Sélectionnez les fonctionnalités souhaitées — le coût de développement et les charges mensuelles se calculent en direct.</p>
+  </div>
+
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="search" type="text" placeholder="Rechercher une fonctionnalité, un module...">
+  </div>
+
+  <div class="filters">
+    <div class="field"><label>Catégorie</label><div class="sel"><select id="fCat"><option value="">Toutes les catégories</option></select></div></div>
+    <div class="field"><label>Phase</label><div class="sel"><select id="fPhase"><option value="">Toutes les phases</option></select></div></div>
+    <div class="field"><label>Type de coût</label><div class="sel"><select id="fType"><option value="">Tous les types</option><option value="free">Sans frais mensuels</option><option value="charge">Avec coût API / mois</option></select></div></div>
+  </div>
+
+  <div class="volcard">
+    <div class="vtop">
+      <div class="vlabel">Volume d'activité estimé<b>Nombre de demandes clients traitées par mois</b></div>
+      <div class="vval"><span id="volNum">100</span> <small>demandes/mois</small></div>
+    </div>
+    <input class="slider" id="vol" type="range" min="20" max="400" step="10" value="100">
+    <div class="vscale"><span>20</span><span>100</span><span>200</span><span>300</span><span>400</span></div>
+  </div>
+
+  <div class="toolbar">
+    <div class="count"><b id="visCount">0</b> fonctionnalités</div>
+    <div class="presets">
+      <button class="preset" data-preset="phase1">Pack Phase 1</button>
+      <button class="preset" data-preset="phase12">Pack Phase 1+2</button>
+      <button class="preset" data-preset="all">Tout sélectionner</button>
+      <button class="preset" data-preset="reset">Réinitialiser</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <details class="costnote">
+    <summary>Détail des coûts API / services (hypothèses de calcul, tarifs vérifiés mai 2026)</summary>
+    <div class="cbody">
+      Les charges mensuelles combinent un <b>socle fixe</b> (hébergement, base de données, stockage, abonnement BSP WhatsApp) et un <b>coût variable par demande</b> selon les fonctionnalités activées et le volume.
+      <table>
+        <tr><td>WhatsApp Business — message utility (France)</td><td>≈ 0,03 €/msg</td></tr>
+        <tr><td>WhatsApp Business — conversation service (client initie)</td><td>gratuit</td></tr>
+        <tr><td>SMS France (Brevo / SMSFactor / Twilio)</td><td>≈ 0,045 €/SMS</td></tr>
+        <tr><td>Analyse photo IA (vision, qualité diagnostic)</td><td>≈ 0,025 €/photo</td></tr>
+        <tr><td>IA texte (GPT-4o-mini, $0.15/$0.60 par M tokens)</td><td>≈ 0,03–0,05 €/demande</td></tr>
+        <tr><td>Transcription vocale (Whisper / GPT-4o-mini)</td><td>≈ 0,003–0,006 €/min</td></tr>
+        <tr><td>Socle fixe (hébergement + infra + base BSP WhatsApp)</td><td>≈ 110 €/mois</td></tr>
+      </table>
+      <div class="src">Sources : rate card Meta WhatsApp 2026 (tarification au message depuis juillet 2025), OpenAI API pricing mai 2026, comparatifs SMS pro France 2026. Organilog inclus dans l'abonnement du client (pas de coût API additionnel). Les frais Stripe/plateformes de paiement ne sont pas un coût du système mais l'objet du module de réconciliation.</div>
+    </div>
+  </details>
+
+  <footer>Configurateur Color Pulse Media — estimation indicative, à confirmer après étude de cadrage.</footer>
+</div>
+
+<div class="summary">
+  <div class="inner">
+    <div class="s-block hide-m">
+      <span class="lab">Sélection</span>
+      <span class="num"><span id="selCount">1</span><small> modules</small></span>
+    </div>
+    <div class="s-sep hide-m"></div>
+    <div class="s-block">
+      <span class="lab">Développement</span>
+      <span class="num blue"><span id="totDev">3 000</span> €<small> HT</small></span>
+    </div>
+    <div class="s-sep"></div>
+    <div class="s-block">
+      <span class="lab">Charges mensuelles</span>
+      <span class="num green"><span id="totMonth">158</span> €<small> /mois</small></span>
+    </div>
+    <div class="s-spacer"></div>
+    <button class="cta" id="validateBtn">Valider ma sélection →</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="closeModal">×</button>
+    <h2>Récapitulatif de votre projet</h2>
+    <div class="ref" id="refNum">CPM-...</div>
+
+    <div class="mgrid">
+      <div class="minput"><label>Nom & prénom</label><input id="cName" placeholder="Jean Dazin"></div>
+      <div class="minput"><label>Entreprise</label><input id="cCompany" placeholder="Plomberie Dazin EURL"></div>
+    </div>
+    <div class="mgrid">
+      <div class="minput"><label>Email</label><input id="cEmail" placeholder="contact@..."></div>
+      <div class="minput"><label>Téléphone</label><input id="cPhone" placeholder="06 ..."></div>
+    </div>
+
+    <div class="recap">
+      <div class="recap-line"><span>Modules sélectionnés</span><span class="v" id="rCount">—</span></div>
+      <div class="recap-line"><span>Volume estimé</span><span class="v" id="rVol">—</span></div>
+      <div class="mfeatures" id="rFeatures"></div>
+      <div class="recap-line tot"><span>Développement (one-shot)</span><span class="v blue" id="rDev">—</span></div>
+      <div class="recap-line tot"><span>Charges mensuelles</span><span class="v green" id="rMonth">—</span></div>
+    </div>
+
+    <div class="mactions">
+      <button class="mbtn" id="copyBtn">Copier</button>
+      <button class="mbtn" id="dlBtn">Télécharger</button>
+      <button class="mbtn primary" id="sendBtn">Envoyer à l'équipe</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copié !</div>
+
+<script>
+/* ============================================================
+   CONFIGURATION — back office
+   Renseignez WEBHOOK_URL pour recevoir les sélections dans votre
+   back office (Make / Zapier / n8n / Web3Forms / votre API).
+   Si vide, le bouton "Envoyer" ouvre un email pré-rempli vers AGENCY_EMAIL.
+   ============================================================ */
+const CONFIG = {
+  WEBHOOK_URL: "",                         // ex: "https://hook.eu1.make.com/xxxxxxxx"
+  AGENCY_EMAIL: "contact@colorpulse.media" // fallback email
+};
+
+/* ===== Tarifs unitaires (vérifiés mai 2026) ===== */
+const SOCLE_FIXE = 110; // €/mois : hébergement + infra + base BSP WhatsApp
+
+/* ===== Catalogue des fonctionnalités ===== */
+/* dev = coût développement (€) ; fix = coût fixe mensuel (€) ; req = coût variable par demande (€) */
+const FEATURES = [
+  // Socle
+  {id:'socle',cat:'Socle technique',phase:'Base',name:'Socle technique & hébergement',desc:"Infra backend sécurisée, base de données, stockage photos RGPD, connexion API Organilog, configuration WhatsApp Business API (BSP).",dev:1200,fix:110,req:0,impact:5,required:true},
+
+  // Captation
+  {id:'callfwd',cat:'Captation des demandes',phase:'Phase 1',name:"Renvoi d'appel → captation + SMS auto",desc:"Les appels manqués se renvoient vers un numéro de service (le 06 est conservé, sans portage). Le système envoie automatiquement le SMS, affiché au nom de « Dazin ».",dev:500,fix:5,req:0.05,impact:5},
+  {id:'androidapp',cat:'Captation des demandes',phase:'Option',name:"App Android — SMS depuis le numéro exact (option)",desc:"Pour l'artisan qui exige que le SMS parte de son numéro mobile exact. Niche, au prix d'une fragilité technique et réglementaire (A2P sur mobile).",dev:800,fix:0,req:0.05,impact:2},
+  {id:'form',cat:'Captation des demandes',phase:'Phase 1',name:"Formulaire web dynamique",desc:"Sélecteur 2 niveaux (Plomberie / Chauffage / Clim-PAC), upload photos, coordonnées et description du problème.",dev:500,fix:0,req:0,impact:5},
+  {id:'autoreply',cat:'Captation des demandes',phase:'Phase 1',name:"Réponse auto aux messages spontanés",desc:"Tout message WhatsApp ou SMS entrant reçoit automatiquement le lien du formulaire.",dev:250,fix:0,req:0.01,impact:3},
+
+  // IA
+  {id:'vision',cat:'IA & diagnostic',phase:'Phase 1',name:"Analyse photo par IA",desc:"Lecture plaque signalétique, code erreur, marque, modèle, état visuel et fuites à partir des photos client.",dev:500,fix:0,req:0.06,impact:5,ia:true},
+  {id:'diag',cat:'IA & diagnostic',phase:'Phase 1',name:"Pré-diagnostic & estimation durée",desc:"Identifie la panne probable, le niveau d'urgence et estime la durée d'intervention.",dev:400,fix:0,req:0.05,impact:4,ia:true},
+  {id:'kb',cat:'IA & diagnostic',phase:'Phase 2',name:"Base de connaissances codes erreurs",desc:"Codes erreurs multi-marques : Elm Leblanc, Saunier Duval, Frisquet, Atlantic, Chappée, Daikin, Mitsubishi…",dev:600,fix:0,req:0.01,impact:4,ia:true},
+
+  // Tarif & planning
+  {id:'grille',cat:'Tarification & planning',phase:'Phase 1',name:"Grille tarifaire éditable + moteur d'estimation",desc:"Le plombier met à jour ses tarifs (MO, déplacement/km, suppléments). Estimation calculée automatiquement.",dev:400,fix:0,req:0,impact:5},
+  {id:'planning',cat:'Tarification & planning',phase:'Phase 1',name:"Lecture planning Organilog + proposition de créneau",desc:"Propose le créneau disponible le plus proche en lisant le planning Organilog.",dev:400,fix:0,req:0,impact:4},
+
+  // Validation & Organilog
+  {id:'valid',cat:'Validation & Organilog',phase:'Phase 1',name:"Validation plombier via WhatsApp (texte + vocal)",desc:"Dossier complet envoyé sur WhatsApp : valider, modifier ou décliner à la voix ou par message.",dev:500,fix:0,req:0.07,impact:5},
+  {id:'organilog',cat:'Validation & Organilog',phase:'Phase 1',name:"Création/MAJ intervention Organilog + assignation",desc:"Crée l'intervention, assigne (lui, salarié ou sous-traitant) et synchronise les statuts.",dev:400,fix:0,req:0,impact:5},
+
+  // Suivi client
+  {id:'accuse',cat:'Suivi client',phase:'Phase 1',name:"Accusé de réception + confirmation client",desc:"SMS d'accusé (estimation indicative) puis SMS de confirmation après validation du plombier.",dev:250,fix:0,req:0.09,impact:4},
+  {id:'dash',cat:'Suivi client',phase:'Phase 1',name:"Tableau de bord dossiers & statuts",desc:"Vue d'ensemble des dossiers, statuts, historique et relances en attente.",dev:500,fix:0,req:0,impact:4},
+
+  // Post-intervention
+  {id:'j1',cat:'Suivi client',phase:'Phase 2',name:"Suivi J+1 — avis Google / SAV",desc:"Le lendemain : invite à laisser un avis Google si tout va bien, ouvre un dossier SAV sinon.",dev:400,fix:0,req:0.07,impact:5},
+
+  // Pièces & fournisseurs
+  {id:'pieces',cat:'Pièces & fournisseurs',phase:'Phase 2',name:"Identification pièces + emails fournisseurs",desc:"Identifie la pièce nécessaire et prépare/envoie les demandes à ManoMano et Pièces Express.",dev:700,fix:0,req:0.02,impact:4,ia:true},
+  {id:'compare',cat:'Pièces & fournisseurs',phase:'Phase 2',name:"Lecture & comparaison des devis fournisseurs",desc:"Lit les réponses fournisseurs, compare prix et délais, présente le meilleur choix à valider.",dev:500,fix:0,req:0.01,impact:3,ia:true},
+
+  // Intervenants
+  {id:'intervenant',cat:'Intervenants',phase:'Phase 2',name:"Workflow salarié / sous-traitant",desc:"Envoi du dossier (adresse, photos, créneau), retour terrain et compte-rendu automatique.",dev:500,fix:0,req:0.03,impact:4},
+
+  // Automatisations avancées
+  {id:'relances',cat:'Automatisations avancées',phase:'Phase 3',name:"Relances clients automatiques",desc:"Relances multi-statuts (attente client, devis envoyé, pièce commandée…) par SMS/WhatsApp.",dev:400,fix:0,req:0.02,impact:4},
+  {id:'devisauto',cat:'Automatisations avancées',phase:'Phase 3',name:"Génération de devis automatique",desc:"Produit un devis formalisé prêt à envoyer à partir de l'estimation validée.",dev:500,fix:0,req:0.01,impact:4,ia:true},
+  {id:'audio',cat:'Automatisations avancées',phase:'Phase 3',name:"Réponses audio du bot",desc:"Le système répond aussi en vocal au plombier sur WhatsApp (synthèse vocale).",dev:400,fix:0,req:0.02,impact:3,ia:true},
+  {id:'reporting',cat:'Automatisations avancées',phase:'Phase 3',name:"Reporting mensuel",desc:"Volumes, taux de transformation, délai moyen, rentabilité par type d'intervention.",dev:400,fix:0,req:0,impact:3},
+
+  // Paiements & frais
+  {id:'impayes',cat:'Paiements & frais',phase:'Phase 4',name:"Suivi paiements + relances impayés",desc:"Lecture Stripe + 2e plateforme, suivi des règlements client par client, relances automatiques.",dev:1500,fix:0,req:0,impact:5},
+  {id:'frais',cat:'Paiements & frais',phase:'Phase 4',name:"Réconciliation frais + facture mensuelle WhatsApp",desc:"Rapproche facturé/encaissé, génère la facture mensuelle des frais (ligne par ligne) envoyée sur WhatsApp.",dev:1800,fix:0,req:0,impact:5},
+  {id:'findash',cat:'Paiements & frais',phase:'Phase 4',name:"Tableau de bord financier",desc:"Encaissé, dû, impayés, frais cumulés, marge nette.",dev:800,fix:0,req:0,impact:4}
+];
+
+const PRESETS = {
+  phase1: f=>f.phase==='Phase 1'||f.required,
+  phase12: f=>f.phase==='Phase 1'||f.phase==='Phase 2'||f.required,
+  all: ()=>true,
+  reset: f=>f.required
+};
+
+/* ===== State ===== */
+const selected = new Set(FEATURES.filter(f=>f.phase==='Phase 1'||f.required).map(f=>f.id));
+let volume = 100;
+const $ = id=>document.getElementById(id);
+const eur = n=>Math.round(n).toLocaleString('fr-FR');
+
+/* ===== Populate filters ===== */
+const cats = [...new Set(FEATURES.map(f=>f.cat))];
+const phases = [...new Set(FEATURES.map(f=>f.phase))];
+cats.forEach(c=>$('fCat').insertAdjacentHTML('beforeend',`<option value="${c}">${c}</option>`));
+phases.forEach(p=>$('fPhase').insertAdjacentHTML('beforeend',`<option value="${p}">${p}</option>`));
+
+function star(filled){return `<svg viewBox="0 0 24 24" fill="${filled?'var(--yellow)':'none'}" stroke="${filled?'var(--yellow)':'#2b3346'}" stroke-width="2"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 21.5 12 17.5 5.5 21.5 7 14.5 2 9.5 9 9"/></svg>`}
+
+function monthLabel(f){
+  if(f.fix>0) return `socle ${f.fix} €/mois`;
+  if(f.req>0) return `+${f.req.toFixed(2).replace('.',',')} €/demande`;
+  return 'sans frais';
+}
+
+function render(){
+  const q=$('search').value.toLowerCase().trim();
+  const fc=$('fCat').value, fp=$('fPhase').value, ft=$('fType').value;
+  const list=$('list'); list.innerHTML='';
+  let visible=0;
+  cats.forEach(cat=>{
+    if(fc&&fc!==cat) return;
+    const items=FEATURES.filter(f=>f.cat===cat
+      && (!fp||f.phase===fp)
+      && (!ft || (ft==='free'?(f.req===0&&f.fix===0):(f.req>0||f.fix>0)))
+      && (!q || (f.name+f.desc).toLowerCase().includes(q)));
+    if(!items.length) return;
+    const g=document.createElement('div'); g.className='group';
+    g.innerHTML=`<div class="group-head"><h3>${cat}</h3><div class="line"></div><span class="gcount">${items.length}</span></div>`;
+    items.forEach(f=>{
+      visible++;
+      const on=selected.has(f.id);
+      const free=f.req===0&&f.fix===0;
+      const badges=[];
+      if(f.required) badges.push(`<span class="badge b-req">Requis</span>`);
+      else badges.push(`<span class="badge b-phase">${f.phase}</span>`);
+      if(f.ia) badges.push(`<span class="badge b-ia">IA</span>`);
+      if(free&&!f.required) badges.push(`<span class="badge b-free">Sans frais</span>`);
+      let stars=''; for(let i=1;i<=5;i++) stars+=star(i<=f.impact);
+      const row=document.createElement('div');
+      row.className='row'+(on?' on':'')+(f.required?' req':'');
+      row.innerHTML=`
+        <div class="cbox"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <div class="r-main">
+          <div class="r-title"><span class="name">${f.name}</span>${badges.join('')}<span class="stars">${stars}</span></div>
+          <div class="r-desc">${f.desc}</div>
+        </div>
+        <div class="r-price">
+          <div class="r-dev">${eur(f.dev)} €</div>
+          <div class="r-month ${free?'':'charge'}">${monthLabel(f)}</div>
+        </div>`;
+      if(!f.required) row.onclick=()=>{ on?selected.delete(f.id):selected.add(f.id); render(); compute(); };
+      g.appendChild(row);
+    });
+    list.appendChild(g);
+  });
+  if(!visible) list.innerHTML='<div style="text-align:center;color:var(--text-faint);padding:50px 0">Aucune fonctionnalité ne correspond.</div>';
+  $('visCount').textContent=visible;
+}
+
+function compute(){
+  let dev=0, month=0;
+  let fixed=0, perReq=0;
+  FEATURES.forEach(f=>{ if(selected.has(f.id)){ dev+=f.dev; fixed+=f.fix; perReq+=f.req; }});
+  month = fixed + perReq*volume;
+  $('totDev').textContent=eur(dev);
+  $('totMonth').textContent=eur(month);
+  $('selCount').textContent=selected.size;
+  return {dev,month,fixed,perReq};
+}
+
+/* ===== Events ===== */
+['search','fCat','fPhase','fType'].forEach(id=>$(id).addEventListener('input',render));
+const vol=$('vol');
+function setVolFill(){const p=((volume-20)/(400-20))*100; vol.style.setProperty('--p',p+'%');}
+vol.addEventListener('input',e=>{ volume=+e.target.value; $('volNum').textContent=volume; setVolFill(); compute(); });
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{
+  const fn=PRESETS[b.dataset.preset];
+  selected.clear();
+  FEATURES.forEach(f=>{ if(fn(f)||f.required) selected.add(f.id); });
+  render(); compute();
+});
+
+/* ===== Modal ===== */
+function genRef(){const d=new Date();const p=n=>String(n).padStart(2,'0');return `CPM-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;}
+let currentRef='';
+function buildPayload(){
+  const t=compute();
+  const items=FEATURES.filter(f=>selected.has(f.id)).map(f=>({id:f.id,name:f.name,phase:f.phase,dev:f.dev,fix:f.fix,req:f.req}));
+  return {
+    reference:currentRef,
+    date:new Date().toISOString(),
+    client:{nom:$('cName').value,entreprise:$('cCompany').value,email:$('cEmail').value,telephone:$('cPhone').value},
+    volume_mensuel:volume,
+    total_developpement_ht:t.dev,
+    total_mensuel:Math.round(t.month),
+    detail_mensuel:{socle_fixe:t.fixed,cout_par_demande:+t.perReq.toFixed(3)},
+    modules:items
+  };
+}
+function openModal(){
+  const t=compute();
+  currentRef=genRef();
+  $('refNum').textContent=currentRef;
+  $('rCount').textContent=selected.size+' modules';
+  $('rVol').textContent=volume+' demandes/mois';
+  $('rDev').textContent=eur(t.dev)+' € HT';
+  $('rMonth').textContent=eur(t.month)+' €/mois';
+  $('rFeatures').innerHTML=FEATURES.filter(f=>selected.has(f.id)).map(f=>`• ${f.name} <span style="color:var(--text-faint)">(${eur(f.dev)} €)</span>`).join('<br>');
+  $('overlay').classList.add('show');
+}
+$('validateBtn').onclick=openModal;
+$('closeModal').onclick=()=>$('overlay').classList.remove('show');
+$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show');};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+$('copyBtn').onclick=()=>{
+  const p=buildPayload();
+  const txt=`PROJET ${p.reference}\nClient: ${p.client.nom} — ${p.client.entreprise}\nVolume: ${p.volume_mensuel} demandes/mois\n\nMODULES:\n${p.modules.map(m=>`- ${m.name} (${eur(m.dev)} €)`).join('\n')}\n\nDÉVELOPPEMENT: ${eur(p.total_developpement_ht)} € HT\nCHARGES MENSUELLES: ${eur(p.total_mensuel)} €/mois`;
+  navigator.clipboard.writeText(txt).then(()=>toast('Récapitulatif copié !'));
+};
+$('dlBtn').onclick=()=>{
+  const p=buildPayload();
+  const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=p.reference+'.json';a.click();
+  toast('Fichier téléchargé');
+};
+$('sendBtn').onclick=async()=>{
+  const p=buildPayload();
+  if(CONFIG.WEBHOOK_URL){
+    try{
+      await fetch(CONFIG.WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+      toast('Envoyé à l\'équipe ✓');
+      setTimeout(()=>$('overlay').classList.remove('show'),1200);
+    }catch(e){ toast('Erreur réseau — réessayez'); }
+  }else{
+    const body=encodeURIComponent(`Référence: ${p.reference}\nClient: ${p.client.nom} (${p.client.entreprise})\nEmail: ${p.client.email} / Tél: ${p.client.telephone}\nVolume: ${p.volume_mensuel} demandes/mois\n\nModules:\n${p.modules.map(m=>`- ${m.name} (${eur(m.dev)} €)`).join('\n')}\n\nDéveloppement: ${eur(p.total_developpement_ht)} € HT\nCharges mensuelles: ${eur(p.total_mensuel)} €/mois`);
+    window.location.href=`mailto:${CONFIG.AGENCY_EMAIL}?subject=${encodeURIComponent('Nouvelle sélection projet '+p.reference)}&body=${body}`;
+  }
+};
+
+/* ===== Init ===== */
+setVolFill(); render(); compute();
+</script>
+</body>
+</html>
